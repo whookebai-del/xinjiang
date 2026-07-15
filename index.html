@@ -1,0 +1,776 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>爸妈的北疆自驾手册</title>
+  <meta name="description" content="2026年7月18日至7月25日北疆自驾行程助手，包含每日路线、住宿、预约和安全检查。">
+  <meta name="theme-color" content="#fbf6ea">
+  <style>
+:root {
+  --cream: #fbf6ea;
+  --paper: #fffdf7;
+  --paper-strong: #ffffff;
+  --ink: #203126;
+  --muted: #667469;
+  --green: #245d45;
+  --green-soft: #dbeadc;
+  --blue: #246f92;
+  --blue-soft: #d8edf4;
+  --orange: #c96b2b;
+  --orange-soft: #f8e2cf;
+  --red: #9b493d;
+  --red-soft: #f2d9d4;
+  --line: #e6ddcc;
+  --shadow: 0 16px 36px rgba(52, 68, 56, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--cream);
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: Arial, "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(36, 93, 69, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 111, 146, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.45;
+}
+
+button,
+a,
+input {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 4px solid rgba(201, 107, 43, 0.55);
+  outline-offset: 4px;
+}
+
+main {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+  padding: 18px 14px 56px;
+}
+
+.section {
+  margin-top: 22px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  max-width: 760px;
+  font-size: clamp(2.45rem, 8vw, 5.35rem);
+  line-height: 1.04;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin-bottom: 14px;
+  color: var(--green);
+  font-size: clamp(1.45rem, 4.6vw, 2.1rem);
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 4.1vw, 1.7rem);
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.hero {
+  position: relative;
+  min-height: 560px;
+  display: grid;
+  align-items: end;
+  gap: 22px;
+  padding: 28px 18px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, rgba(255, 253, 247, 0.86), rgba(251, 246, 234, 0.98)),
+    radial-gradient(circle at 10% 10%, rgba(36, 111, 146, 0.16), transparent 30%),
+    radial-gradient(circle at 86% 24%, rgba(201, 107, 43, 0.16), transparent 28%);
+  box-shadow: var(--shadow);
+}
+
+.hero-copy,
+.hero-card {
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  color: var(--orange);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin-top: 14px;
+  color: var(--green);
+  font-size: clamp(1.18rem, 4.5vw, 2rem);
+  font-weight: 800;
+}
+
+.support {
+  max-width: 660px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 1.06rem;
+}
+
+.hero-card {
+  display: grid;
+  gap: 6px;
+  width: min(100%, 420px);
+  padding: 18px;
+  border-left: 6px solid var(--orange);
+  border-radius: 8px;
+  background: rgba(255, 253, 247, 0.92);
+  box-shadow: 0 12px 26px rgba(52, 68, 56, 0.1);
+}
+
+.hero-card strong {
+  color: var(--green);
+  font-size: 1.45rem;
+}
+
+.hero-card span {
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.hero-road {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 104px;
+  height: 260px;
+  border-bottom: 12px solid rgba(36, 93, 69, 0.2);
+  border-left: 12px solid rgba(36, 93, 69, 0.2);
+  border-radius: 0 0 0 120px;
+}
+
+.hero-road::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: -7px;
+  border-bottom: 3px dashed rgba(36, 93, 69, 0.52);
+}
+
+.hero-road span {
+  position: absolute;
+  bottom: -28px;
+  left: calc(4% + var(--i) * 12%);
+  width: 24px;
+  height: 24px;
+  border: 5px solid var(--paper);
+  border-radius: 999px;
+  background: var(--blue);
+  box-shadow: 0 0 0 3px rgba(36, 111, 146, 0.22);
+}
+
+.stats-grid,
+.day-facts,
+.booking-grid,
+.safety-grid,
+.two-column {
+  display: grid;
+  gap: 12px;
+}
+
+.stats-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.stats-grid article,
+.route-card,
+.checklist-panel,
+.sources,
+.hotel-list {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper-strong);
+  box-shadow: 0 10px 22px rgba(52, 68, 56, 0.08);
+}
+
+.stats-grid article {
+  min-height: 116px;
+  padding: 16px;
+}
+
+.stats-grid span,
+.day-facts span {
+  display: block;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.stats-grid strong,
+.day-facts strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--green);
+  font-size: clamp(1.35rem, 5vw, 2rem);
+  line-height: 1.2;
+}
+
+.pin-alert {
+  display: grid;
+  gap: 16px;
+  padding: 18px;
+  border: 2px solid var(--red);
+  border-radius: 8px;
+  background: var(--red-soft);
+  box-shadow: var(--shadow);
+}
+
+.pin-alert h2 {
+  color: var(--red);
+}
+
+.pin-alert p {
+  color: #4f302a;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.date-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 10px;
+  margin: 22px -14px 0;
+  padding: 10px 14px;
+  overflow-x: auto;
+  background: rgba(251, 246, 234, 0.96);
+  border-block: 1px solid var(--line);
+  -webkit-overflow-scrolling: touch;
+}
+
+.date-nav a {
+  flex: 0 0 auto;
+  min-width: 92px;
+  min-height: 58px;
+  display: grid;
+  place-content: center;
+  padding: 9px 12px;
+  border: 1px solid rgba(36, 93, 69, 0.24);
+  border-radius: 8px;
+  background: var(--paper-strong);
+  text-align: center;
+  box-shadow: 0 8px 16px rgba(52, 68, 56, 0.08);
+}
+
+.date-nav span {
+  color: var(--orange);
+  font-weight: 900;
+}
+
+.date-nav strong {
+  color: var(--green);
+  font-size: 1rem;
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 18px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 16px;
+  bottom: 16px;
+  width: 4px;
+  border-radius: 999px;
+  background: var(--green-soft);
+}
+
+.day-card {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  margin-left: 34px;
+  padding: 16px;
+  scroll-margin-top: 94px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper-strong);
+  box-shadow: 0 10px 24px rgba(52, 68, 56, 0.08);
+  animation: fadeIn 520ms ease both;
+}
+
+.day-card::before {
+  content: "";
+  position: absolute;
+  left: -27px;
+  top: 24px;
+  width: 18px;
+  height: 18px;
+  border: 4px solid var(--paper);
+  border-radius: 999px;
+  background: var(--green);
+  box-shadow: 0 0 0 4px var(--green-soft);
+}
+
+.day-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.day-head {
+  display: grid;
+  gap: 10px;
+}
+
+.day-head p {
+  color: var(--orange);
+  font-weight: 900;
+}
+
+.tag {
+  width: fit-content;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.tag-danger {
+  color: var(--red);
+  background: var(--red-soft);
+}
+
+.tag-warning {
+  color: #88501e;
+  background: var(--orange-soft);
+}
+
+.tag-blue {
+  color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.tag-soft {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.day-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.day-facts div {
+  min-width: 0;
+  padding: 13px;
+  border-radius: 8px;
+  background: #f7f0e1;
+}
+
+.route-pill,
+.sun-box,
+.focus,
+.note-list p {
+  border-radius: 8px;
+}
+
+.route-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--blue-soft);
+  color: #1d5168;
+  font-weight: 900;
+}
+
+.route-pill span {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 12px;
+  border-top: 4px solid var(--blue);
+  border-bottom: 4px solid var(--blue);
+}
+
+.sun-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.sun-box strong {
+  padding: 10px 13px;
+  border: 1px solid rgba(201, 107, 43, 0.32);
+  border-radius: 8px;
+  color: #8a491e;
+  background: var(--orange-soft);
+  font-size: 1.14rem;
+}
+
+.focus {
+  padding: 13px;
+  border-left: 5px solid var(--orange);
+  background: #fff8ec;
+  color: #56402d;
+  font-weight: 900;
+}
+
+.time-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.time-list li::marker {
+  color: var(--green);
+  font-weight: 900;
+}
+
+.note-list {
+  display: grid;
+  gap: 8px;
+}
+
+.note-list p {
+  padding: 10px 12px;
+  background: #f7f0e1;
+  color: #5a655c;
+  font-weight: 700;
+}
+
+.mini-checks,
+.hotel-list,
+.checklist-panel {
+  display: grid;
+  gap: 10px;
+}
+
+.check-row {
+  min-height: 52px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid rgba(36, 93, 69, 0.18);
+  border-radius: 8px;
+  background: rgba(255, 253, 247, 0.86);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.check-row:hover {
+  border-color: rgba(36, 93, 69, 0.45);
+  background: #fffaf0;
+}
+
+.check-row input {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  accent-color: var(--green);
+}
+
+.check-row span {
+  font-weight: 800;
+}
+
+.hotel-list,
+.checklist-panel {
+  padding: 12px;
+}
+
+.route-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  color: #405146;
+  font-weight: 800;
+}
+
+.booking-grid {
+  grid-template-columns: 1fr;
+}
+
+.booking-card {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper-strong);
+  box-shadow: 0 10px 22px rgba(52, 68, 56, 0.08);
+}
+
+.booking-card.urgent {
+  border: 2px solid var(--red);
+  background: #fff8f5;
+}
+
+.booking-card.strong {
+  border-left: 7px solid var(--orange);
+}
+
+.booking-card header {
+  display: grid;
+  gap: 8px;
+}
+
+.booking-card header strong {
+  color: var(--green);
+  font-size: 1.18rem;
+}
+
+.booking-card ul,
+.sources ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.booking-card li::marker,
+.sources li::marker {
+  color: var(--orange);
+}
+
+.safety {
+  padding: 18px;
+  border-radius: 8px;
+  background: #eef5ed;
+  border: 1px solid rgba(36, 93, 69, 0.22);
+}
+
+.safety-grid p {
+  padding: 13px;
+  border-left: 5px solid var(--green);
+  border-radius: 8px;
+  background: var(--paper-strong);
+  font-weight: 800;
+}
+
+.sources {
+  padding: 16px;
+}
+
+.source-warning {
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--orange-soft);
+  color: #754017;
+  font-weight: 900;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 680px) {
+  main {
+    padding: 28px 22px 72px;
+  }
+
+  .hero {
+    min-height: 620px;
+    padding: 40px;
+  }
+
+  .hero-card {
+    justify-self: start;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .day-card {
+    padding: 22px;
+  }
+
+  .day-head {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+
+  .day-facts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .booking-grid,
+  .two-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .safety-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  main {
+    padding-top: 34px;
+  }
+
+  .hero {
+    min-height: 660px;
+    grid-template-columns: 1fr 360px;
+  }
+
+  .hero-road {
+    top: 78px;
+    height: 164px;
+  }
+
+  .hero-card {
+    align-self: end;
+  }
+
+  .booking-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .booking-card.urgent {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 430px) {
+  main {
+    padding-inline: 12px;
+  }
+
+  .hero {
+    min-height: 540px;
+    padding: 24px 14px;
+  }
+
+  .hero-road {
+    left: 12px;
+    right: 12px;
+    top: 92px;
+  }
+
+  .stats-grid,
+  .day-facts {
+    gap: 10px;
+  }
+
+  .day-facts strong {
+    font-size: 1.18rem;
+  }
+
+  .date-nav {
+    margin-inline: -12px;
+    padding-inline: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .day-card:hover {
+    transform: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+<main><section class="hero" aria-labelledby="page-title"><div class="hero-road" aria-hidden="true"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span></div><div class="hero-copy"><p class="eyebrow">2026北疆自驾行程助手</p><h1 id="page-title">爸妈的北疆自驾手册</h1><p class="subtitle">8天 · 两位司机 · 从阿勒泰山林到伊犁草原</p><p class="support">少走回头路，重要预约不错过，每一天都安全抵达。</p></div><div class="hero-card" aria-label="行程基本信息"><strong>7月18日-7月25日</strong><span>7月26日返程</span><span>乌鲁木齐往返，不依赖地图API</span></div></section><section class="overview section" aria-labelledby="overview-title"><h2 id="overview-title">行程概览</h2><div class="stats-grid"><article><span>行程天数</span><strong>8天</strong></article><article><span>驾驶员</span><strong>2人轮换</strong></article><article><span>核心路线</span><strong>阿勒泰 · 喀纳斯 · 伊犁</strong></article><article><span>本机勾选</span><strong>0项已完成</strong></article></div></section><section class="pin-alert section" aria-labelledby="alert-title"><div><p class="eyebrow">置顶预约警报</p><h2 id="alert-title">独库公路北段：7月17日最早预约</h2><p>7月24日从那拉提入口进入，建议预约8:00-10:00时段。未预约或未按入口、时段驶入，可能被劝返或处罚。</p></div><label class="check-row"><input type="checkbox" aria-label="已完成独库公路预约"/><span>已完成独库公路预约</span></label></section><nav class="date-nav" aria-label="8天日期导航"><a href="#day-0718"><span>7月18日</span><strong>第1天</strong></a><a href="#day-0719"><span>7月19日</span><strong>第2天</strong></a><a href="#day-0720"><span>7月20日</span><strong>第3天</strong></a><a href="#day-0721"><span>7月21日</span><strong>第4天</strong></a><a href="#day-0722"><span>7月22日</span><strong>第5天</strong></a><a href="#day-0723"><span>7月23日</span><strong>第6天</strong></a><a href="#day-0724"><span>7月24日</span><strong>第7天</strong></a><a href="#day-0725"><span>7月25日</span><strong>第8天</strong></a></nav><section class="section" aria-labelledby="daily-title"><h2 id="daily-title">每日时间轴</h2><div class="timeline"><article class="day-card" id="day-0718" tabindex="-1"><header class="day-head"><div><p>第1天 · 7月18日</p><h3>乌鲁木齐 → 阿勒泰</h3></div><span class="tag tag-warning">尽快预订</span></header><div class="day-facts" aria-label="7月18日关键信息"><div><span>出发</span><strong>10:00左右</strong></div><div><span>住宿</span><strong>阿勒泰市</strong></div><div><span>驾驶</span><strong>约4-5小时</strong></div><div><span>游玩</span><strong>抵达后轻松休整</strong></div></div><div class="route-pill"><span aria-hidden="true"></span>S21阿乌高速直达阿勒泰</div><p class="focus">不去天山天池，避免夜里才到阿勒泰。</p><ol class="time-list"><li>10:00 从乌鲁木齐出发，走S21阿乌高速。</li><li>途中安排一次正式休息，补水、活动腿脚、检查油量。</li><li>下午抵达阿勒泰后不安排高强度景点，以休整为主。</li></ol><div class="note-list"><p>当天不要临时加天山天池，第二天还要早走阿禾公路。</p></div><div class="mini-checks" aria-label="7月18日出发前确认"><label class="check-row"><input type="checkbox" aria-label="确认阿勒泰酒店入住信息"/><span>确认阿勒泰酒店入住信息</span></label><label class="check-row"><input type="checkbox" aria-label="导航离线地图已下载"/><span>导航离线地图已下载</span></label><label class="check-row"><input type="checkbox" aria-label="油量不少于半箱"/><span>油量不少于半箱</span></label></div></article><article class="day-card" id="day-0719" tabindex="-1"><header class="day-head"><div><p>第2天 · 7月19日</p><h3>阿勒泰 → 阿禾公路 → 禾木 → 贾登峪</h3></div><span class="tag tag-blue">当天确认</span></header><div class="day-facts" aria-label="7月19日关键信息"><div><span>出发</span><strong>8:30建议出发</strong></div><div><span>住宿</span><strong>贾登峪</strong></div><div><span>驾驶</span><strong>全天分段驾驶</strong></div><div><span>游玩</span><strong>阿禾公路观景 + 禾木村</strong></div></div><div class="route-pill"><span aria-hidden="true"></span>阿勒泰 - 阿禾公路 - 禾木 - 贾登峪</div><p class="focus">阿禾公路通行窗口为9:30-15:00，出发前再看最新路况。</p><ol class="time-list"><li>8:30 从阿勒泰出发，预留进山和排队时间。</li><li>9:30左右进入阿禾公路，全长约209公里，边走边休息观景。</li><li>下午游览禾木村，体力一般就慢走核心区域。</li><li>傍晚前往贾登峪住宿，不返回布尔津，减少回头路。</li></ol><div class="note-list"><p>2026年阿禾公路7座及以下车辆通行时间为9:30-15:00。</p><p>山区弯道多，不在路边随意停车拍照。</p></div><div class="mini-checks" aria-label="7月19日出发前确认"><label class="check-row"><input type="checkbox" aria-label="查看阿禾公路临时管制"/><span>查看阿禾公路临时管制</span></label><label class="check-row"><input type="checkbox" aria-label="确认禾木门票和区间车"/><span>确认禾木门票和区间车</span></label><label class="check-row"><input type="checkbox" aria-label="带好外套和饮用水"/><span>带好外套和饮用水</span></label></div></article><article class="day-card" id="day-0720" tabindex="-1"><header class="day-head"><div><p>第3天 · 7月20日</p><h3>喀纳斯 → 乌尔禾</h3></div><span class="tag tag-danger">必须预约</span></header><div class="day-facts" aria-label="7月20日关键信息"><div><span>出发</span><strong>尽早入园</strong></div><div><span>住宿</span><strong>乌尔禾镇</strong></div><div><span>驾驶</span><strong>强度较高，司机轮换</strong></div><div><span>游玩</span><strong>喀纳斯湖、三湾</strong></div></div><div class="route-pill"><span aria-hidden="true"></span>贾登峪 - 喀纳斯景区 - 乌尔禾</div><p class="focus">15:00左右离开喀纳斯，预计21:00左右抵达乌尔禾。</p><ol class="time-list"><li>早上尽早进入喀纳斯景区，先保证核心景点。</li><li>推荐喀纳斯湖、神仙湾、月亮湾、卧龙湾。</li><li>父母膝盖或体力一般时，不强求攀登观鱼台。</li><li>15:00左右离开喀纳斯，两位司机轮换前往乌尔禾。</li></ol><div class="note-list"><p>这是全程驾驶强度较高的一天，要把休息当成行程的一部分。</p><p>不去克拉玛依市区，避免第二天再折返魔鬼城。</p></div><div class="mini-checks" aria-label="7月20日出发前确认"><label class="check-row"><input type="checkbox" aria-label="确认喀纳斯实名制门票"/><span>确认喀纳斯实名制门票</span></label><label class="check-row"><input type="checkbox" aria-label="准备晚到酒店的联系方式"/><span>准备晚到酒店的联系方式</span></label><label class="check-row"><input type="checkbox" aria-label="司机每1.5-2小时轮换"/><span>司机每1.5-2小时轮换</span></label></div></article><article class="day-card" id="day-0721" tabindex="-1"><header class="day-head"><div><p>第4天 · 7月21日</p><h3>乌尔禾 → 世界魔鬼城 → 赛里木湖</h3></div><span class="tag tag-warning">尽快预订</span></header><div class="day-facts" aria-label="7月21日关键信息"><div><span>出发</span><strong>上午游览</strong></div><div><span>住宿</span><strong>赛里木湖东门附近或景区内</strong></div><div><span>驾驶</span><strong>长距离驾驶</strong></div><div><span>游玩</span><strong>魔鬼城 + 赛里木湖日落</strong></div></div><div class="route-pill"><span aria-hidden="true"></span>乌尔禾 - 世界魔鬼城 - 赛里木湖</div><div class="sun-box"><strong>日落 约22:14</strong></div><p class="focus">12:00前结束魔鬼城游览，日落后不要摸黑赶去伊宁。</p><ol class="time-list"><li>上午游览世界魔鬼城，注意防晒和补水。</li><li>建议12:00前结束游览并出发前往赛里木湖。</li><li>预计19:30-20:30抵达，正常有机会赶上22:14左右日落。</li><li>看完日落后住湖边附近，不继续夜路。</li></ol><div class="note-list"><p>预留堵车、加油和休息时间，自驾名额和湖边住宿旺季可能紧张。</p></div><div class="mini-checks" aria-label="7月21日出发前确认"><label class="check-row"><input type="checkbox" aria-label="确认赛里木湖自驾票或门票"/><span>确认赛里木湖自驾票或门票</span></label><label class="check-row"><input type="checkbox" aria-label="确认湖边住宿位置"/><span>确认湖边住宿位置</span></label><label class="check-row"><input type="checkbox" aria-label="长途前加满油"/><span>长途前加满油</span></label></div></article><article class="day-card" id="day-0722" tabindex="-1"><header class="day-head"><div><p>第5天 · 7月22日</p><h3>赛里木湖日出 → 环湖 → 果子沟大桥 → 那拉提</h3></div><span class="tag tag-blue">当天确认</span></header><div class="day-facts" aria-label="7月22日关键信息"><div><span>出发</span><strong>6:30到观景位</strong></div><div><span>住宿</span><strong>那拉提镇</strong></div><div><span>驾驶</span><strong>下午前往那拉提</strong></div><div><span>游玩</span><strong>日出、环湖、合法观景点</strong></div></div><div class="route-pill"><span aria-hidden="true"></span>赛里木湖 - 果子沟大桥 - 那拉提</div><div class="sun-box"><strong>日出 约7:09</strong></div><p class="focus">果子沟大桥是高速路，桥面禁止随意停车拍照。</p><ol class="time-list"><li>6:30左右到达观景位置，等待7:09左右日出。</li><li>看完日出后进行赛里木湖环湖游览。</li><li>中午左右从南门方向离开，途中经过果子沟大桥。</li><li>下午前往那拉提，预计18:00-19:00抵达。</li></ol><div class="note-list"><p>只能去合法观景点拍照，不能在桥面和车道边停留。</p></div><div class="mini-checks" aria-label="7月22日出发前确认"><label class="check-row"><input type="checkbox" aria-label="带保暖外套看日出"/><span>带保暖外套看日出</span></label><label class="check-row"><input type="checkbox" aria-label="查看那拉提酒店入住"/><span>查看那拉提酒店入住</span></label><label class="check-row"><input type="checkbox" aria-label="确认果子沟观景点导航"/><span>确认果子沟观景点导航</span></label></div></article><article class="day-card" id="day-0723" tabindex="-1"><header class="day-head"><div><p>第6天 · 7月23日</p><h3>那拉提完整游玩一天</h3></div><span class="tag tag-warning">尽快预订</span></header><div class="day-facts" aria-label="7月23日关键信息"><div><span>出发</span><strong>8:30入园</strong></div><div><span>住宿</span><strong>那拉提镇同一家酒店</strong></div><div><span>驾驶</span><strong>轻驾驶</strong></div><div><span>游玩</span><strong>空中草原为主</strong></div></div><div class="route-pill"><span aria-hidden="true"></span>那拉提镇 - 那拉提景区 - 那拉提镇</div><p class="focus">不把所有线路硬塞进一天，一个完整白天基本足够。</p><ol class="time-list"><li>8:30左右进入景区，以空中草原为核心。</li><li>根据体力选择河谷草原或盘龙谷道。</li><li>午后安排慢节奏休息，不为了打卡赶路。</li><li>继续住前一晚同一家那拉提镇酒店，搬运行李更方便。</li></ol><div class="note-list"><p>住镇上不会造成明显路线重复。</p><p>如果安排两整天，将无法在7月25日前顺利结束全部行程。</p></div><div class="mini-checks" aria-label="7月23日出发前确认"><label class="check-row"><input type="checkbox" aria-label="确认那拉提门票和区间车"/><span>确认那拉提门票和区间车</span></label><label class="check-row"><input type="checkbox" aria-label="如买自驾票提前查余票"/><span>如买自驾票提前查余票</span></label><label class="check-row"><input type="checkbox" aria-label="安排午间休息时间"/><span>安排午间休息时间</span></label></div></article><article class="day-card" id="day-0724" tabindex="-1"><header class="day-head"><div><p>第7天 · 7月24日</p><h3>那拉提 → 独库公路北段 → 乌鲁木齐</h3></div><span class="tag tag-danger">必须预约</span></header><div class="day-facts" aria-label="7月24日关键信息"><div><span>出发</span><strong>7:30建议出发</strong></div><div><span>住宿</span><strong>乌鲁木齐</strong></div><div><span>驾驶</span><strong>约8-10小时</strong></div><div><span>游玩</span><strong>正规停车区观景</strong></div></div><div class="route-pill"><span aria-hidden="true"></span>那拉提入口 - 乔尔玛 - 独山子 - 乌鲁木齐</div><p class="focus">独库预约入口为那拉提，建议8:00-10:00时段。</p><ol class="time-list"><li>7:30左右从那拉提镇出发，预留到入口的时间。</li><li>从那拉提入口进入独库公路北段。</li><li>经乔尔玛、独山子方向返回乌鲁木齐。</li><li>全天只在正规停车区和观景点停车，预计驾驶8-10小时含休息。</li></ol><div class="note-list"><p>社会车辆通行时间8:00-19:00。</p><p>未预约或未按入口、时段驶入，可能被劝返或处罚。</p></div><div class="mini-checks" aria-label="7月24日出发前确认"><label class="check-row"><input type="checkbox" aria-label="核对独库预约凭证"/><span>核对独库预约凭证</span></label><label class="check-row"><input type="checkbox" aria-label="查看新疆交警和新疆路网"/><span>查看新疆交警和新疆路网</span></label><label class="check-row"><input type="checkbox" aria-label="备好外套、防晒和晕车药"/><span>备好外套、防晒和晕车药</span></label></div></article><article class="day-card" id="day-0725" tabindex="-1"><header class="day-head"><div><p>第8天 · 7月25日</p><h3>天山天池或乌鲁木齐休闲</h3></div><span class="tag tag-soft">可选项目</span></header><div class="day-facts" aria-label="7月25日关键信息"><div><span>出发</span><strong>按体力决定</strong></div><div><span>住宿</span><strong>当晚结束行程</strong></div><div><span>驾驶</span><strong>短途或市区休闲</strong></div><div><span>游玩</span><strong>天山天池一日游 / 市区慢逛</strong></div></div><div class="route-pill"><span aria-hidden="true"></span>乌鲁木齐 - 天山天池 - 乌鲁木齐</div><p class="focus">默认推荐体力好再去天山天池，疲劳就改市区休闲。</p><ol class="time-list"><li>如果父母体力良好，安排天山天池一日游。</li><li>如果已经疲劳，改为乌鲁木齐市区休闲。</li><li>不优先推荐火焰山，七月暴晒严重且增加较长往返驾驶。</li><li>当晚基本结束整个新疆自驾行程，7月26日返程。</li></ol><div class="note-list"><p>天山天池已从7月18日调整至7月25日。</p></div><div class="mini-checks" aria-label="7月25日出发前确认"><label class="check-row"><input type="checkbox" aria-label="根据体力二选一"/><span>根据体力二选一</span></label><label class="check-row"><input type="checkbox" aria-label="确认返程证件和行李"/><span>确认返程证件和行李</span></label><label class="check-row"><input type="checkbox" aria-label="整理车辆物品"/><span>整理车辆物品</span></label></div></article></div></section><section class="section two-column" aria-labelledby="hotel-title"><div><h2 id="hotel-title">住宿清单</h2><div class="hotel-list"><label class="check-row"><input type="checkbox"/><span><strong>7月18日：阿勒泰</strong></span></label><label class="check-row"><input type="checkbox"/><span><strong>7月19日：贾登峪</strong></span></label><label class="check-row"><input type="checkbox"/><span><strong>7月20日：乌尔禾</strong></span></label><label class="check-row"><input type="checkbox"/><span><strong>7月21日：赛里木湖东门附近或景区内</strong></span></label><label class="check-row"><input type="checkbox"/><span><strong>7月22日、23日：那拉提镇同一家酒店</strong></span></label><label class="check-row"><input type="checkbox"/><span><strong>7月24日：乌鲁木齐</strong></span></label></div></div><div><h2>路线提醒</h2><div class="route-card"><p>乌鲁木齐 → 阿勒泰 → 禾木 → 喀纳斯 → 乌尔禾 → 赛里木湖 → 那拉提 → 独库公路 → 乌鲁木齐</p><p>天山天池已经调整至7月25日，不放在7月18日。</p></div></div></section><section class="section" aria-labelledby="booking-title"><h2 id="booking-title">预约中心</h2><div class="booking-grid"><article class="booking-card urgent"><header><span class="tag tag-danger">必须预约</span><h3>独库公路北段预约</h3><strong>通行7月24日，最早7月17日可约</strong></header><ul><li>提前1-7天预约，预约入口选择那拉提。</li><li>建议预约8:00-10:00时段，适用7座及以下小型客车。</li><li>社会车辆通行时间8:00-19:00。</li><li>未预约或未按预约入口、时段驶入，可能被劝返或处罚。</li><li>预约渠道：游新疆一码游小程序，以及新疆交警、新疆路网等官方渠道。</li></ul><label class="check-row"><input type="checkbox" aria-label="已预约或已确认"/><span>已预约或已确认</span></label></article><article class="booking-card strong"><header><span class="tag tag-danger">必须预约</span><h3>喀纳斯和禾木</h3><strong>7月19日禾木，7月20日喀纳斯</strong></header><ul><li>尽快购买实名制门票和区间车票。</li><li>优先使用喀纳斯景区、原行网等官方渠道。</li><li>旺季可能限流，建议不要等到出发当天。</li></ul><label class="check-row"><input type="checkbox" aria-label="已预约或已确认"/><span>已预约或已确认</span></label></article><article class="booking-card strong"><header><span class="tag tag-warning">尽快预订</span><h3>赛里木湖</h3><strong>7月21日晚住宿，7月22日看日出</strong></header><ul><li>提前购买景区门票或自驾票，自驾名额旺季可能紧张。</li><li>提前预订赛里木湖东门附近或景区内住宿。</li><li>住宿位置应方便第二天看日出。</li></ul><label class="check-row"><input type="checkbox" aria-label="已预约或已确认"/><span>已预约或已确认</span></label></article><article class="booking-card normal"><header><span class="tag tag-blue">当天确认</span><h3>阿禾公路</h3><strong>7月19日当天核实</strong></header><ul><li>不是普通景区预约，但必须提前核实当日通行政策。</li><li>7座及以下车辆9:30-15:00通行。</li><li>出发当天查看天气和临时交通管制。</li></ul><label class="check-row"><input type="checkbox" aria-label="已预约或已确认"/><span>已预约或已确认</span></label></article><article class="booking-card normal"><header><span class="tag tag-warning">尽快预订</span><h3>那拉提与天山天池</h3><strong>7月23日那拉提，7月25日天山天池</strong></header><ul><li>提前购买门票和区间车票。</li><li>那拉提如计划购买自驾票，应尽早查看余票。</li><li>天山天池安排在7月25日，按父母体力决定是否前往。</li></ul><label class="check-row"><input type="checkbox" aria-label="已预约或已确认"/><span>已预约或已确认</span></label></article></div></section><section class="section safety" aria-labelledby="safety-title"><h2 id="safety-title">安全提醒</h2><div class="safety-grid"><p>两位司机每1.5-2小时轮换或休息，连续驾驶4小时必须安排充分休息。</p><p>尽量避免天黑后继续赶路，长距离日程提前预留加油、堵车和吃饭时间。</p><p>每天出发前检查导航、油量、胎压、天气和道路管制。</p><p>阿禾公路、喀纳斯山区和独库公路弯多坡陡，山区不要随意超车、停车或占用车道拍照。</p><p>独库公路出发前查看新疆交警、新疆路网等官方渠道。</p><p>赛里木湖和独库公路昼夜温差大，需要携带保暖外套。</p><p>准备防晒霜、遮阳帽、饮用水、常用药和晕车药。</p><p>高原或山区如出现明显不适，应停止游玩并及时休息。</p><p>所有驾驶时间都是规划估算，最终以当天高德或百度实时导航为准。</p></div></section><section class="section checklist" aria-labelledby="checklist-title"><h2 id="checklist-title">每日出发检查清单</h2><div class="checklist-panel"><label class="check-row"><input type="checkbox" aria-label="手机、证件、驾驶证、行驶证都在身边"/><span>手机、证件、驾驶证、行驶证都在身边</span></label><label class="check-row"><input type="checkbox" aria-label="当天酒店、门票、预约凭证已截图保存"/><span>当天酒店、门票、预约凭证已截图保存</span></label><label class="check-row"><input type="checkbox" aria-label="高德或百度导航已查看实时路线"/><span>高德或百度导航已查看实时路线</span></label><label class="check-row"><input type="checkbox" aria-label="油量、电量、胎压、玻璃水已确认"/><span>油量、电量、胎压、玻璃水已确认</span></label><label class="check-row"><input type="checkbox" aria-label="天气、道路管制和景区公告已查看"/><span>天气、道路管制和景区公告已查看</span></label><label class="check-row"><input type="checkbox" aria-label="饮用水、防晒、外套、常用药和晕车药已带"/><span>饮用水、防晒、外套、常用药和晕车药已带</span></label><label class="check-row"><input type="checkbox" aria-label="两位司机已约好轮换时间"/><span>两位司机已约好轮换时间</span></label></div></section><section class="section sources" aria-labelledby="sources-title"><h2 id="sources-title">官方信息来源</h2><p class="source-warning">所有外部信息和通行政策，出发前以官方最新通知为准。</p><ul><li>新疆交警、新疆路网：独库公路、山区道路和临时交通管制</li><li>游新疆一码游小程序：独库公路预约及景区服务</li><li>喀纳斯景区、原行网等官方渠道：喀纳斯、禾木门票和区间车</li><li>赛里木湖、那拉提、天山天池景区官方渠道：门票、自驾票和开放通知</li><li>高德地图或百度地图：当天实时导航、预计驾驶时间和拥堵情况</li></ul></section></main>
+<script>
+(function () {
+  var key = "north-xinjiang-2026-checks-file";
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[type="checkbox"]'));
+  var counter = document.querySelector('.stats-grid article:nth-child(4) strong');
+  function idFor(box, index) {
+    return box.getAttribute('aria-label') || ('check-' + index);
+  }
+  function read() {
+    try { return JSON.parse(localStorage.getItem(key) || '{}'); }
+    catch (e) { return {}; }
+  }
+  function write(state) {
+    try { localStorage.setItem(key, JSON.stringify(state)); }
+    catch (e) {}
+  }
+  function updateCounter() {
+    if (!counter) return;
+    var done = boxes.filter(function (box) { return box.checked; }).length;
+    counter.textContent = done + '项已完成';
+  }
+  var saved = read();
+  boxes.forEach(function (box, index) {
+    var id = idFor(box, index);
+    box.checked = !!saved[id];
+    box.addEventListener('change', function () {
+      var state = read();
+      state[id] = box.checked;
+      write(state);
+      updateCounter();
+    });
+  });
+  updateCounter();
+})();
+</script>
+</body>
+</html>
